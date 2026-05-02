@@ -44,7 +44,7 @@ client.on('messageCreate', async (message) => {
             const snapshot = await usersRef.where('linkCode', '==', code).get();
 
             if (snapshot.empty) {
-                return message.reply("❌ Invalid or expired code. Please generate a new one on the CrimsonFlame dashboard.");
+                return message.reply("Invalid or expired code. Please generate a new one on the CrimsonFlame dashboard.");
             }
 
             // Code found! Update the user's document
@@ -60,7 +60,7 @@ client.on('messageCreate', async (message) => {
                 linkCode: null // Clear the code so it can't be used again
             });
 
-            message.reply("✅ Success! Your Discord account has been linked to your CrimsonFlame profile. Check your dashboard!");
+            message.reply("Success! Your Discord account has been linked to your CrimsonFlame profile. Check your dashboard!");
 
         } catch (error) {
             console.error("Error linking account:", error);
@@ -70,4 +70,5 @@ client.on('messageCreate', async (message) => {
 });
 
 // Put your Discord Bot Token here (Get this from Discord Developer Portal)
-client.login('YOUR_DISCORD_BOT_TOKEN_HERE');
+// We tell it to look for a secure environment variable on Render
+client.login(process.env.DISCORD_TOKEN);
