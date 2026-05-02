@@ -1,0 +1,13 @@
+{
+  "name": "crimsonflame-linker",
+  "version": "1.0.0",
+  "description": "Discord linker bot for CrimsonFlame",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "firebase-admin": "^11.11.1"
+  }
+}
